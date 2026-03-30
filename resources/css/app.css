@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Sidebar category link styles */
+aside .card .card-body ul.list-unstyled a {
+    color: #333333;
+    text-decoration: none;
+    transition: color 0.12s ease, font-weight 0.12s ease;
+}
+aside .card .card-body ul.list-unstyled a:hover,
+aside .card .card-body ul.list-unstyled a:focus {
+    color: #111111;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Stronger rule to override defaults: ensure no underline and black text for category links */
+aside .card .card-body ul.list-unstyled a,
+aside .card .card-body ul.list-unstyled a:link,
+aside .card .card-body ul.list-unstyled a:visited {
+    color: #111111 !important;
+    text-decoration: none !important;
+}
+
+/* Also target any link that includes a category_id query (covers full URL examples) */
+a[href*="category_id="],
+a[href*="category_id="]:link,
+a[href*="category_id="]:visited {
+    color: #111111 !important;
+    text-decoration: none !important;
+}
+
+a[href*="category_id="]:hover,
+a[href*="category_id="]:focus {
+    color: #000000 !important;
+    font-weight: 600;
+    text-decoration: none !important;
+}
+
+/* Ensure category link doesn't inherit button styles */
+aside .card .card-body ul.list-unstyled a:active {
+    color: #111111;
+}
+
+/* Back to Products link styled as outline secondary button */
+.btn-back {
+    display: inline-block;
+}
